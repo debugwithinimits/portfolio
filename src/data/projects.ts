@@ -16,20 +16,9 @@ export interface ProjectCaseStudy {
   problem: string;
   architecture: string[];
   metrics: ProjectMetric[];
-  snippetLabel?: string;
-  snippet?: string;
   stack: string[];
   repoUrl: string;
   doiUrl?: string;
-}
-
-export interface ExperienceItem {
-  period: string;
-  role: string;
-  organization: string;
-  location: string;
-  summary: string;
-  highlights: string[];
 }
 
 export const PROJECTS: ProjectCaseStudy[] = [
@@ -37,17 +26,17 @@ export const PROJECTS: ProjectCaseStudy[] = [
     id: 'compactlang',
     index: '01',
     title: 'CompactLM',
-    subtitle: 'Token-efficient intermediate language & prompt optimizer for LLMs',
+    subtitle: 'Compact intermediate language & prompt optimizer for LLMs',
     category: 'AI & LLMs',
     year: '2026',
     summary:
-      'Designed and shipped a symbolic intermediate language that transpiles into optimized prompts—reducing LLM token consumption by 45.5% on average with 100% evaluation quality.',
+      'A symbolic intermediate language that transpiles minimal @-specs into optimized prompts—saving 45.5% tokens on average with 100% evaluation quality.',
     problem:
-      'Verbose natural-language system prompts inflate API latency and operating costs across production AI pipelines without improving downstream accuracy.',
+      'Verbose natural-language system prompts inflate API latency and token costs across production LLM pipelines without improving downstream accuracy.',
     architecture: [
       'Deterministic parser and transpiler converting compact @-directives into structured model instructions.',
       'Drop-in SDK wrappers, proxy router, and CLI requiring a single-line integration change.',
-      'Automated evaluation suite benchmarking token compression and task quality across Sentiment Analysis, Entity Extraction, and Code Review.',
+      'Evaluation suite benchmarking token compression and task quality across Sentiment Analysis, Entity Extraction, and Code Review.',
     ],
     metrics: [
       { label: 'Avg Token Savings', value: '45.5%' },
@@ -55,8 +44,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: 'Code Review Savings', value: '55.3%' },
       { label: 'Eval Quality', value: '100%' },
     ],
-    snippetLabel: 'CompactLM Spec',
-    snippet: '@analyze:reviews | @sentiment:each | @themes:top(3) | @format:json',
     stack: ['Python', 'LLM Tooling', 'CLI', 'Parser / Transpiler', 'Zenodo DOI'],
     repoUrl: 'https://github.com/debugwithinimits/compactlang',
     doiUrl: 'https://doi.org/10.5281/zenodo.25416587',
@@ -69,7 +56,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     category: 'Quant & BI',
     year: '2026',
     summary:
-      'Built an end-to-end quantitative analytics platform pairing Python financial modeling APIs with a fast, investor-facing web dashboard.',
+      'Full-stack quantitative analytics platform pairing Python financial modeling APIs with a fast, investor-facing web dashboard.',
     problem:
       'Quantitative research notebooks are rarely accessible to stakeholders who need live portfolio diagnostics, risk breakdowns, and clean reporting.',
     architecture: [
@@ -80,7 +67,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     metrics: [
       { label: 'Architecture', value: 'API + UI' },
       { label: 'Deployment', value: 'Vercel' },
-      { label: 'Test Suite', value: 'pytest' },
+      { label: 'Testing', value: 'pytest' },
     ],
     stack: ['Python', 'FastAPI', 'TypeScript', 'Next.js', 'Vercel'],
     repoUrl: 'https://github.com/debugwithinimits/quantplatform-investor-cloud',
@@ -93,9 +80,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
     category: 'Quant & BI',
     year: '2026',
     summary:
-      'Architected a multi-agent intelligence system uniting document processing, RAG retrieval, financial analysis, and interactive analyst workflows.',
+      'End-to-end multi-agent intelligence system uniting document processing, RAG retrieval, financial analysis, and interactive analyst workflows.',
     problem:
-      'Business analysts spend hours reconciling unstructured PDFs, financial tables, and fragmented knowledge bases before reaching a decision.',
+      'Analysts spend hours reconciling unstructured PDFs, financial tables, and fragmented knowledge bases before reaching a decision.',
     architecture: [
       'Coordinated agent modules specialized for retrieval, financial synthesis, and presentation generation.',
       'Document processing and knowledge library pipeline supporting structured extraction and grounded Q&A.',
@@ -112,8 +99,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'cpp-systems',
     index: '04',
-    title: 'C++ Systems & Algorithmic Drills',
-    subtitle: 'Low-level problem solving, memory discipline, and algorithm practice',
+    title: 'C++ Systems & Algorithms',
+    subtitle: 'Low-level problem solving, memory discipline, and algorithm drills',
     category: 'Systems',
     year: '2025',
     summary:
@@ -130,32 +117,5 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     stack: ['C++', 'Algorithms', 'Data Structures'],
     repoUrl: 'https://github.com/debugwithinimits/cpp',
-  },
-];
-
-export const EXPERIENCE: ExperienceItem[] = [
-  {
-    period: '2025 — Present',
-    role: 'AI Systems & Full-Stack Builder',
-    organization: 'Independent Projects & Research',
-    location: 'India · Remote',
-    summary:
-      'Designing and shipping production AI tooling, quantitative finance platforms, and multi-agent intelligence workflows.',
-    highlights: [
-      'Published CompactLM (Zenodo DOI), achieving 45.5% average LLM token savings across real API benchmarks.',
-      'Built full-stack Python + TypeScript/React applications with automated testing and CI/CD pipelines.',
-    ],
-  },
-  {
-    period: 'Apr 2026 — Aug 2026',
-    role: 'Video Editor & Post-Production Lead',
-    organization: 'Xerxes',
-    location: 'Rohtak, India',
-    summary:
-      'Led end-to-end short-form and long-form video production workflows for creators and brand campaigns.',
-    highlights: [
-      'Delivered high-retention vlogs, promotional edits, and 9:16 social assets using Final Cut Pro and CapCut Pro.',
-      'Standardized Log-to-Rec.709 color grading, dialog EQ, and fast-turnaround delivery pipelines.',
-    ],
   },
 ];

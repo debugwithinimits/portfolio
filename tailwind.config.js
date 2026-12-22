@@ -4,16 +4,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        display: ['"Space Grotesk"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        paper: '#F7F6F2',
-        ink: '#141416',
-        muted: '#575652',
-        hairline: '#E2E0D8',
-        accent: '#1D4ED8',
+        obsidian: '#0B0D11',
+        surface: '#11151C',
+        elevated: '#171C26',
+        borderline: '#222936',
+        emeraldAccent: '#10B981',
       },
     },
   },
