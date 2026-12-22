@@ -23,22 +23,31 @@ export interface ProjectCaseStudy {
   doiUrl?: string;
 }
 
+export interface ExperienceItem {
+  period: string;
+  role: string;
+  organization: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+}
+
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'compactlang',
     index: '01',
     title: 'CompactLM',
-    subtitle: 'Compact intermediate language & prompt optimizer for LLMs',
+    subtitle: 'Token-efficient intermediate language & prompt optimizer for LLMs',
     category: 'AI & LLMs',
     year: '2026',
     summary:
-      'Transpiles minimal symbolic specs into token-efficient prompts, cutting LLM token usage by 45.5% on average while preserving 100% output quality.',
+      'Designed and shipped a symbolic intermediate language that transpiles into optimized prompts—reducing LLM token consumption by 45.5% on average with 100% evaluation quality.',
     problem:
-      'Verbose natural-language system prompts inflate API latency and token bills across production LLM pipelines without improving downstream accuracy.',
+      'Verbose natural-language system prompts inflate API latency and operating costs across production AI pipelines without improving downstream accuracy.',
     architecture: [
       'Deterministic parser and transpiler converting compact @-directives into structured model instructions.',
-      'Drop-in SDK wrappers (CompactAnthropic, proxy router, and CLI) requiring a single-line integration change.',
-      'Automated evaluation harness measuring token compression ratios and task quality across Sentiment, Entity Extraction, and Code Review.',
+      'Drop-in SDK wrappers, proxy router, and CLI requiring a single-line integration change.',
+      'Automated evaluation suite benchmarking token compression and task quality across Sentiment Analysis, Entity Extraction, and Code Review.',
     ],
     metrics: [
       { label: 'Avg Token Savings', value: '45.5%' },
@@ -48,7 +57,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     snippetLabel: 'CompactLM Spec',
     snippet: '@analyze:reviews | @sentiment:each | @themes:top(3) | @format:json',
-    stack: ['Python', 'LLM Tooling', 'CLI', 'Parser/Transpiler', 'Zenodo DOI'],
+    stack: ['Python', 'LLM Tooling', 'CLI', 'Parser / Transpiler', 'Zenodo DOI'],
     repoUrl: 'https://github.com/debugwithinimits/compactlang',
     doiUrl: 'https://doi.org/10.5281/zenodo.25416587',
   },
@@ -60,12 +69,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     category: 'Quant & BI',
     year: '2026',
     summary:
-      'Full-stack quantitative analytics platform pairing Python financial modeling APIs with a responsive investor-facing web interface.',
+      'Built an end-to-end quantitative analytics platform pairing Python financial modeling APIs with a fast, investor-facing web dashboard.',
     problem:
       'Quantitative research notebooks are rarely accessible to stakeholders who need live portfolio diagnostics, risk breakdowns, and clean reporting.',
     architecture: [
-      'Modular Python backend (api & investor_cloud) exposing structured quantitative endpoints and automated report generation.',
-      'Dedicated frontend client designed for fast portfolio inspection and deployment on Vercel.',
+      'Modular Python backend exposing structured quantitative endpoints and automated report generation.',
+      'Dedicated frontend client engineered for clear portfolio inspection and Vercel deployment.',
       'Automated pytest verification suite and environment-isolated local development workflow.',
     ],
     metrics: [
@@ -84,13 +93,13 @@ export const PROJECTS: ProjectCaseStudy[] = [
     category: 'Quant & BI',
     year: '2026',
     summary:
-      'End-to-end multi-agent intelligence system uniting document processing, RAG retrieval, financial analysis, and interactive UI workflows.',
+      'Architected a multi-agent intelligence system uniting document processing, RAG retrieval, financial analysis, and interactive analyst workflows.',
     problem:
-      'Enterprise analysts spend hours reconciling unstructured PDFs, financial tables, and fragmented knowledge bases before reaching a decision.',
+      'Business analysts spend hours reconciling unstructured PDFs, financial tables, and fragmented knowledge bases before reaching a decision.',
     architecture: [
-      'Coordinated agent modules (agents, tools_hub, inference) specialized for retrieval, synthesis, and presentation generation.',
+      'Coordinated agent modules specialized for retrieval, financial synthesis, and presentation generation.',
       'Document processing and knowledge library pipeline supporting structured extraction and grounded Q&A.',
-      'Unified app and UI layer connecting dataset ingestion directly to analyst outputs.',
+      'Unified application and UI layer connecting dataset ingestion directly to analyst outputs.',
     ],
     metrics: [
       { label: 'Pipeline', value: 'Multi-Agent' },
@@ -108,12 +117,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     category: 'Systems',
     year: '2025',
     summary:
-      'Structured C++ solutions and algorithmic exercises focused on deterministic performance, clean abstractions, and edge-case rigor.',
+      'Structured C++ implementations focused on deterministic performance, clean abstractions, and algorithmic rigor.',
     problem:
       'High-level AI abstractions still rely on strong fundamentals in memory layout, algorithmic complexity, and predictable control flow.',
     architecture: [
-      'Curated C++ solutions covering data structures, string/numeric parsing, and algorithmic optimization.',
-      'Emphasis on standard library idioms, zero-overhead abstractions, and clear unit-testable functions.',
+      'Curated C++ solutions covering data structures, parsing, and algorithmic optimization.',
+      'Emphasis on standard library idioms, zero-overhead abstractions, and unit-testable functions.',
     ],
     metrics: [
       { label: 'Language', value: 'C++' },
@@ -121,5 +130,32 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     stack: ['C++', 'Algorithms', 'Data Structures'],
     repoUrl: 'https://github.com/debugwithinimits/cpp',
+  },
+];
+
+export const EXPERIENCE: ExperienceItem[] = [
+  {
+    period: '2025 — Present',
+    role: 'AI Systems & Full-Stack Builder',
+    organization: 'Independent Projects & Research',
+    location: 'India · Remote',
+    summary:
+      'Designing and shipping production AI tooling, quantitative finance platforms, and multi-agent intelligence workflows.',
+    highlights: [
+      'Published CompactLM (Zenodo DOI), achieving 45.5% average LLM token savings across real API benchmarks.',
+      'Built full-stack Python + TypeScript/React applications with automated testing and CI/CD pipelines.',
+    ],
+  },
+  {
+    period: 'Apr 2026 — Aug 2026',
+    role: 'Video Editor & Post-Production Lead',
+    organization: 'Xerxes',
+    location: 'Rohtak, India',
+    summary:
+      'Led end-to-end short-form and long-form video production workflows for creators and brand campaigns.',
+    highlights: [
+      'Delivered high-retention vlogs, promotional edits, and 9:16 social assets using Final Cut Pro and CapCut Pro.',
+      'Standardized Log-to-Rec.709 color grading, dialog EQ, and fast-turnaround delivery pipelines.',
+    ],
   },
 ];
